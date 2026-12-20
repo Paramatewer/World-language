@@ -1,0 +1,238 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "World",
+  "scopeName": "source.world",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#fn-decl"
+        },
+        {
+          "include": "#type-decl"
+        },
+        {
+          "include": "#type-annotation"
+        },
+        {
+          "include": "#contextual"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#builtin-call"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#operator"
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.number-sign.world",
+      "match": "#.*$"
+    },
+    "string": {
+      "name": "string.quoted.double.world",
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.world"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.world"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.world",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.world",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.world"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.world"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        }
+      ]
+    },
+    "fn-decl": {
+      "match": "\\b(fn)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.world"
+        },
+        "2": {
+          "name": "entity.name.function.world"
+        }
+      }
+    },
+    "type-decl": {
+      "match": "\\b(type)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)\\s*(?=\\{)",
+      "captures": {
+        "1": {
+          "name": "storage.type.struct.world"
+        },
+        "2": {
+          "name": "entity.name.type.world"
+        }
+      }
+    },
+    "type-annotation": {
+      "match": "(:)\\s*(\\[*)\\s*((?:[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)(?:\\.[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)?)(?=\\s*(?:\\?|\\]|,|\\)|=|\\{|\\}|$))",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.annotation.world"
+        },
+        "2": {
+          "name": "punctuation.definition.list.world"
+        },
+        "3": {
+          "name": "entity.name.type.world"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.world",
+          "match": "(?<![\\p{L}\\p{N}_])(if|else|while|for|in|return|try|catch|throw)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "storage.type.world",
+          "match": "(?<![\\p{L}\\p{N}_])(let|fn)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.control.import.world",
+          "match": "(?<![\\p{L}\\p{N}_])(use|import)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.operator.logical.world",
+          "match": "(?<![\\p{L}\\p{N}_])(and|or|not)(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "constant": {
+      "name": "constant.language.world",
+      "match": "(?<![\\p{L}\\p{N}_])(true|false|nil)(?![\\p{L}\\p{N}_])"
+    },
+    "number": {
+      "name": "constant.numeric.world",
+      "match": "(?<![\\p{L}\\p{N}_.])\\d+(?:\\.\\d+)?(?![\\p{L}_])"
+    },
+    "builtin-call": {
+      "name": "support.function.builtin.world",
+      "match": "(?<![\\p{L}\\p{N}_.])(say|len|str|int|num|input|abs|min|max|type|tuple|attempt)(?=\\()"
+    },
+    "call": {
+      "name": "entity.name.function.call.world",
+      "match": "[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*(?=\\()"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.nil.world",
+          "match": "\\?\\?|\\?\\.|\\?"
+        },
+        {
+          "name": "storage.type.function.arrow.world",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.range.world",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.world",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.world",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.world",
+          "match": "[-+*/%]"
+        }
+      ]
+    },
+    "contextual": {
+      "patterns": [
+        {
+          "name": "storage.modifier.async.world",
+          "match": "(?<![\\p{L}\\p{N}_.])async(?=\\s+fn\\b|\\s*\\(|\\s+[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*\\s*=>)"
+        },
+        {
+          "name": "keyword.control.await.world",
+          "match": "(?<![\\p{L}\\p{N}_.])await(?=[ \\t]+[\\p{L}\\p{N}_\\\"(\\[{])"
+        },
+        {
+          "name": "keyword.operator.new.world",
+          "match": "(?<![\\p{L}\\p{N}_.])new(?=[ \\t]+[\\p{L}_])"
+        },
+        {
+          "name": "keyword.control.match.world",
+          "match": "(?<![\\p{L}\\p{N}_.])match(?=[ \\t]+[^\\s(=])"
+        },
+        {
+          "name": "storage.modifier.extern.world",
+          "match": "(?<![\\p{L}\\p{N}_.])extern(?=[ \\t]+(?:fn\\b|\\\"))"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{N}_.])(use)[ \\t]+([\\p{L}_][\\p{L}\\p{M}\\p{N}_.]*)(?:[ \\t]+(as)[ \\t]+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.world"
+            },
+            "2": {
+              "name": "entity.name.namespace.world"
+            },
+            "3": {
+              "name": "keyword.control.import.world"
+            },
+            "4": {
+              "name": "entity.name.namespace.world"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

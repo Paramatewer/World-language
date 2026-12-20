@@ -1,0 +1,15 @@
+User(name: "คู่หู", age: 30) คู่หู 30 User
+31 ["name", "age"] true
+36
+5 1.0 25
+counter = 2 | u2 เป็นโมดูลเดียวกัน: 2
+caught: boom
+code 7
+err: divide by zero
+err: index 9 not found
+-1 1
+catch ไม่มีตัวแปรก็ได้
+2 div error: divide by zero
+f2() takes 2 args, got 1
+10 ["a", "b"] 2.5
+User(name: "คู่หู", age: 31)

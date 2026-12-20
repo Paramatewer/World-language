@@ -1,0 +1,67 @@
+{
+  "name": "world-lang",
+  "displayName": "World Language",
+  "description": "Syntax highlighting, snippets and live error checking for the World programming language (.w)",
+  "version": "0.2.0",
+  "publisher": "world",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:world"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "world",
+        "aliases": [
+          "World",
+          "world"
+        ],
+        "extensions": [
+          ".w"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "world",
+        "scopeName": "source.world",
+        "path": "./syntaxes/world.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "world",
+        "path": "./snippets/world.json"
+      }
+    ],
+    "configuration": {
+      "title": "World",
+      "properties": {
+        "world.compilerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to world.js. Leave empty to look for world.js in the workspace folder or next to the file."
+        },
+        "world.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "Path to the node executable used to run world.js."
+        },
+        "world.checkOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check the file while typing (otherwise only on open and save)."
+        }
+      }
+    }
+  }
+}

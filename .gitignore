@@ -1,0 +1,13 @@
+node_modules/
+world_modules/
+*_app/
+*_dart/
+*_rs/
+*_swift/
+target/
+*.html
+*.bin
+*.out.c
+.DS_Store
+.dart_tool/
+build/
